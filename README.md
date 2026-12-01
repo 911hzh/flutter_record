@@ -4,6 +4,8 @@
 
 当前学习项目位于 [flutter_study](flutter_study/README.md)，基于 Flutter Foundation Kit 组织，覆盖布局、状态管理、重绘优化、异步计算、本地存储和平台互操作。
 
+[flutter_socket_webrtc](flutter_socket_webrtc/README.md) 提供 Socket 聊天和 WebRTC 视频通话示例，包含可配套运行的 Flutter 客户端和 Node.js 服务端。
+
 ## 效果预览
 
 以下为 iPhone 15 模拟器实际运行截图，页面文字以项目当前实现为准。

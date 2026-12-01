@@ -5,6 +5,7 @@
 本仓库按项目组织。每个项目占用一个独立的根级目录，并在自己的目录中维护源码、依赖配置、测试和说明文档。
 
 - [`flutter_study/`](flutter_study/README.md) 是基于 Flutter Foundation Kit 的 Flutter 学习项目，包含页面示例、原生互操作、国际化和测试。
+- [`flutter_socket_webrtc/`](flutter_socket_webrtc/README.md) 包含 Flutter 客户端和 Node.js 服务端，用于 Socket 聊天和 WebRTC 视频通话联调。
 - `.github/workflows/` 存放仓库级 GitHub Actions 工作流。
 
 ## 在项目中工作
