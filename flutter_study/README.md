@@ -60,6 +60,7 @@ flutter test -d <ios-device-id> integration_test/module/usecase/pages/platform/f
 
 ## 专题文档
 
+- [Flutter 入门：一次弄懂 Dart VM、打包、热重载与线上热更新](docs/Flutter%20入门：一次弄懂%20Dart%20VM、打包、热重载与线上热更新.md)
 - [Flutter布局源码解析-从约束传递到组件定位](docs/Flutter布局源码解析-从约束传递到组件定位.md)
 - [Flutter渲染机制深度解析](docs/Flutter渲染机制深度解析.md)
 - [RenderBox源码解析-从抽象契约到RenderPadding实现](docs/RenderBox源码解析-从抽象契约到RenderPadding实现.md)

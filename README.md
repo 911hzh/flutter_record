@@ -62,6 +62,8 @@
 
 ## 可以学到什么？
 
+初学 Flutter 时，可以先读[《Flutter 入门：一次弄懂 Dart VM、打包、热重载与线上热更新》](flutter_study/docs/Flutter%20入门：一次弄懂%20Dart%20VM、打包、热重载与线上热更新.md)，了解同一份 Dart 代码在开发和发布时分别怎样运行。
+
 | 主题 | 可以动手观察的内容 | 入口文档 |
 | --- | --- | --- |
 | ListView 与 KeepAlive | 滚动后计数丢失、保活和模型保存状态 | [列表](flutter_study/lib/module/usecase/pages/list/README.md) |
