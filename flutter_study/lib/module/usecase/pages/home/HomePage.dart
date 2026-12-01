@@ -10,7 +10,12 @@ class HomePage extends HookWidget {
 
   // 根据页面名称返回相应的图标
   IconData _getIconForPage(String name) {
-    if (name.toLowerCase().contains('list_item')) {
+    if (name.toLowerCase().contains('animation')) return Icons.animation;
+    if (name.toLowerCase().contains('riverpod')) return Icons.hub_outlined;
+    if (name.toLowerCase().contains('storage')) return Icons.storage_outlined;
+    if (name.toLowerCase().contains('repaint')) return Icons.layers_outlined;
+    if (name.toLowerCase().contains('isolate')) return Icons.memory_outlined;
+    if (name.toLowerCase().contains('list')) {
       return Icons.list;
     } else if (name.toLowerCase().contains('hitest')) {
       return Icons.touch_app;
@@ -55,21 +60,6 @@ class HomePage extends HookWidget {
     } else {
       return Icons.apps;
     }
-  }
-
-  // 根据索引返回渐变色
-  List<Color> _getGradientColors(int index) {
-    final gradients = [
-      [const Color(0xFF667eea), const Color(0xFF764ba2)],
-      [const Color(0xFFf093fb), const Color(0xFFf5576c)],
-      [const Color(0xFF4facfe), const Color(0xFF00f2fe)],
-      [const Color(0xFF43e97b), const Color(0xFF38f9d7)],
-      [const Color(0xFFfa709a), const Color(0xFFfee140)],
-      [const Color(0xFF30cfd0), const Color(0xFF330867)],
-      [const Color(0xFFa8edea), const Color(0xFFfed6e3)],
-      [const Color(0xFFff9a9e), const Color(0xFFfecfef)],
-    ];
-    return gradients[index % gradients.length];
   }
 
   Future<void> _openNativeViewController(BuildContext context) async {
@@ -120,105 +110,103 @@ class HomePage extends HookWidget {
       {"name": "RepaintBoundary Demo", "path": "/repaintboundary"},
     ]);
 
-    return Scaffold(
-      appBar: AppBar(title: Text("Home")),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [const Color(0xFFf5f7fa), const Color(0xFFc3cfe2)],
-          ),
-        ),
-        child: ListView.separated(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-          shrinkWrap: false,
-          separatorBuilder: (_, index) {
-            return const SizedBox(height: 12);
-          },
-          itemCount: datas.value.length,
-          itemBuilder: (_, index) {
-            final item = datas.value[index];
-            final gradientColors = _getGradientColors(index);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    const cardColors = [
+      Color(0xFF4355B9),
+      Color(0xFF167D8D),
+      Color(0xFF976035),
+      Color(0xFF7654A5),
+      Color(0xFF367761),
+      Color(0xFFB04E67),
+    ];
 
-            return TweenAnimationBuilder<double>(
-              duration: Duration(milliseconds: 300 + (index * 50)),
-              tween: Tween(begin: 0.0, end: 1.0),
-              builder: (context, value, child) {
-                return Transform.translate(
-                  offset: Offset(0, 20 * (1 - value)),
-                  child: Opacity(opacity: value, child: child),
-                );
-              },
-              child: Material(
-                color: Colors.transparent,
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Home'),
+        centerTitle: false,
+        titleTextStyle: theme.textTheme.headlineMedium?.copyWith(
+          color: colors.onSurface,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -1,
+        ),
+        toolbarHeight: 76,
+      ),
+      body: SafeArea(
+        top: false,
+        child: GridView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            mainAxisExtent: 90 + MediaQuery.textScalerOf(context).scale(15) * 4,
+          ),
+          itemCount: datas.value.length,
+          itemBuilder: (context, index) {
+            final item = datas.value[index];
+            final accent = cardColors[index % cardColors.length];
+            return Material(
+              color: accent,
+              borderRadius: BorderRadius.circular(22),
+              clipBehavior: Clip.antiAlias,
+              child: Ink(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [accent, Color.lerp(accent, Colors.black, 0.22)!],
+                  ),
+                ),
                 child: InkWell(
-                  onTap: item["path"] == null
+                  onTap: item['path'] == null
                       ? () => _openNativeViewController(context)
-                      : () => context.push(item["path"]!),
-                  borderRadius: BorderRadius.circular(16),
-                  child: Ink(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: gradientColors,
-                      ),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: gradientColors[0].withOpacity(0.3),
-                          blurRadius: 12,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 18,
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.25),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              _getIconForPage(item["name"]!),
-                              color: Colors.white,
-                              size: 28,
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Text(
-                              item["name"]!,
-                              style: const TextStyle(
+                      : () => context.push(item['path']!),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 42,
+                              height: 42,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.16),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.2),
+                                ),
+                              ),
+                              child: Icon(
+                                _getIconForPage(item['name']!),
                                 color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                                decoration: TextDecoration.none,
-                                letterSpacing: 0.5,
+                                size: 23,
                               ),
                             ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.arrow_forward_ios,
-                              color: Colors.white,
+                            const Spacer(),
+                            Icon(
+                              Icons.north_east,
                               size: 16,
+                              color: Colors.white70,
                             ),
+                          ],
+                        ),
+                        const Spacer(),
+                        Text(
+                          item['name']!,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: Colors.white,
+                            fontSize: 15,
+                            height: 1.25,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.1,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
